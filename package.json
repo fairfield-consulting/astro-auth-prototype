@@ -3,13 +3,39 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "dev": "dotenvx run -- astro dev",
+    "build": "dotenvx run --astro build",
+    "preview": "dotenvx run -- astro preview",
+    "astro": "astro",
+    "drizzle": "dotenvx run -- drizzle-kit",
+    "db:clean": "rm dev.db",
+    "db:push": "pnpm drizzle push",
+    "db:reset": "pnpm run db:clean && pnpm run db:push"
   },
   "dependencies": {
-    "astro": "^5.14.5"
+    "@astrojs/node": "^9.5.0",
+    "@astrojs/react": "^4.4.0",
+    "@libsql/client": "^0.15.15",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "astro": "^5.14.5",
+    "better-auth": "^1.3.27",
+    "better-sqlite3": "^12.4.1",
+    "drizzle-orm": "^0.44.6",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
-  "packageManager": "pnpm@9.15.3+sha512.1f79bc245a66eb0b07c5d4d83131240774642caaa86ef7d0434ab47c0d16f66b04e21e0c086eb61e62c77efc4d7f7ec071afad3796af64892fae66509173893a"
+  "devDependencies": {
+    "@dotenvx/dotenvx": "^1.51.0",
+    "@macklinu/prettier-config": "^0.0.0",
+    "@tailwindcss/vite": "^4.1.14",
+    "@types/better-sqlite3": "^7.6.13",
+    "drizzle-kit": "^0.31.5",
+    "prettier": "^3.6.2",
+    "prettier-plugin-astro": "^0.14.1",
+    "prettier-plugin-tailwindcss": "^0.7.1",
+    "tailwindcss": "^4.1.14",
+    "tsx": "^4.20.6"
+  },
+  "packageManager": "pnpm@10.18.3"
 }

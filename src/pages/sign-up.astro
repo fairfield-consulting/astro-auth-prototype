@@ -1,0 +1,44 @@
+---
+import { auth } from '~/auth'
+
+if (Astro.request.method === 'POST') {
+  const formData = await Astro.request.formData()
+  const name = formData.get('name')!.toString()
+  const email = formData.get('email')!.toString()
+  const password = formData.get('password')!.toString()
+
+  try {
+    const response = await auth.api.signUpEmail({
+      body: {
+        name,
+        email,
+        password,
+      },
+      asResponse: true,
+    })
+
+    response.headers.append('location', '/')
+
+    return new Response(null, {
+      status: 302,
+      statusText: 'Found',
+      headers: response.headers,
+    })
+  } catch (error) {
+    console.error('Error during sign-up:', error)
+    // Handle error (e.g., show error message to user)
+  }
+}
+---
+
+<form method='POST'>
+  <label for='name'>Name:</label>
+  <input type='text' id='name' name='name' required />
+  <label for='email'>Email:</label>
+  <input type='email' id='email' name='email' required />
+  <br />
+  <label for='password'>Password:</label>
+  <input type='password' id='password' name='password' required />
+  <br />
+  <button type='submit'>Sign Up</button>
+</form>
